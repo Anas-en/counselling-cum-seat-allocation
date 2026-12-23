@@ -27,19 +27,14 @@ public class StudentController {
     }
 
 
-    @PreAuthorize("hasRole('STUDENT')")
+//    @PreAuthorize("hasRole('STUDENT')")
     @PostMapping("/update-personal")
     public ResponseEntity<?> addPersonalDetails(@Valid @RequestBody PersonalDetailsDto dto){
 
-        try{
+
             PersonalDetailsRes response = studentService.addPersonalDetails(dto);
-            return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true,"Personal Details Added Success",response));
-        } catch (UsernameNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(false,"Username Not found"+e));
-        } catch (IllegalStateException e) {
-            return  ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse(false,"unauthorized , login with correct Creadentials "+e));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorResponse(false , "Internal Server "+e));
-        }
+            return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true, "Personal Details Added Success", response));
+
+
     }
 }
